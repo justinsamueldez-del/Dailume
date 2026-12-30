@@ -2,6 +2,12 @@
 
 Dailume is a local-first personal attendance tracker and industrial-training logbook. The Android app is written in Kotlin with Jetpack Compose.
 
+<a href="https://github.com/justinsamueldez-del/Dailume/releases/latest/download/Dailume.apk">
+  <img src="https://img.shields.io/badge/Download-Latest%20APK-2ea44f?style=for-the-badge&logo=android&logoColor=white" alt="Download Latest APK">
+</a>
+
+The download is created automatically by GitHub Actions on each push to `main`.
+
 ## Product features
 
 - One-tap Present and Absent actions for today.

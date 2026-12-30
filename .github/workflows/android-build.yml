@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -21,11 +21,10 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Install Android SDK platform
-        run: sdkmanager "platforms;android-36" "build-tools;36.0.0"
+        run: |
+          yes | sdkmanager --licenses >/dev/null
+          sdkmanager "platforms;android-36" "build-tools;36.0.0"
 
       - name: Set up Gradle 8.13
         uses: gradle/actions/setup-gradle@v4
@@ -39,10 +38,24 @@ jobs:
         run: |
           chmod +x ./gradlew
           ./gradlew :app:assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk Dailume.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Dailume-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          path: Dailume.apk
           if-no-files-found: error
+
+      - name: Publish latest APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view dailume-latest --repo "${{ github.repository }}"; then
+            gh release upload dailume-latest Dailume.apk --clobber --repo "${{ github.repository }}"
+          else
+            gh release create dailume-latest Dailume.apk \
+              --title "Dailume Latest" \
+              --notes "Latest automatically built Dailume APK" \
+              --repo "${{ github.repository }}"
+          fi
