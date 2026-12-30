@@ -339,7 +339,6 @@ private fun DailumeBottomNavigation(
     val targetIndex = tabs.indexOfFirst { it.first == selected }.coerceAtLeast(0)
     val filter = remember(settings.refraction, settings.blur, settings.glassTint, palette.surface, palette.accent, settings.radius) {
         BackdropFilter.Glass(
-            shape = shape,
             blurRadiusIntensity = settings.blur,
             refraction = settings.refraction,
             dispersion = 0.10f,
