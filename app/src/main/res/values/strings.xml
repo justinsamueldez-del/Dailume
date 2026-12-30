@@ -1,5 +1,5 @@
 <resources>
     <string name="app_name">Dailume</string>
-    <string name="dailume_widget_description">Mark today's Dailume attendance from your home screen</string>
+    <string name="dailume_widget_description">Mark today attendance from your home screen</string>
     <string name="dailume_widget_name">Dailume Attendance</string>
 </resources>
