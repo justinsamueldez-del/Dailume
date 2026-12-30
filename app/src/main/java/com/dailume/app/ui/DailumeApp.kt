@@ -9,6 +9,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -56,6 +57,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
@@ -76,6 +78,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.builditcode.glass.BackdropFilter
@@ -355,7 +358,7 @@ private fun DailumeBottomNavigation(
             "FLUID" -> (54 + selectedLabelLength * 4).dp
             else -> (62 + selectedLabelLength * 4).dp
         } * settings.indicatorScale.coerceIn(0.72f, 1.22f)
-        val navMotion = when (settings.motion) {
+        val navMotion: AnimationSpec<Dp> = when (settings.motion) {
             "REDUCED" -> tween(0)
             "SMOOTH" -> tween(300)
             else -> spring(dampingRatio = 0.72f, stiffness = 420f)
@@ -418,6 +421,7 @@ private fun DailumeBottomNavigation(
 }
 
 @Composable
+@OptIn(ExperimentalMaterial3Api::class)
 private fun RecordEditorDialog(
     date: LocalDate,
     initial: DayRecord?,
